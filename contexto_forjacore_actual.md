@@ -1,6 +1,6 @@
 # Contexto Completo — ForjaCore Landing
 
-- **Fecha (Argentina):** 1/1/2027, 04:11:39
+- **Fecha (Argentina):** 1/1/2027, 04:12:24
 - **Archivos:** 7
 
 ## Archivos incluidos
@@ -2361,7 +2361,7 @@ window.FORJACORE_DATA = (function () {
     <section class="space-y-3">
       <h2 class="text-xl font-semibold text-white">2. Qué datos recopilamos</h2>
       <ul class="list-disc pl-6 space-y-1.5 text-slate-300">
-        <li>Datos de contacto que enviás voluntariamente mediante formularios de demo o WhatsApp (nombre, teléfono, correo, empresa y producto de interés).</li>
+        <li>Datos de contacto que enviás voluntariamente mediante formularios de consulta o WhatsApp (nombre, teléfono, correo, empresa y producto de interés).</li>
         <li>Datos operativos cargados por cada empresa o comercio cliente dentro de TurisDigital o ForjaCRM (catálogos, reservas, consultas y métricas comerciales).</li>
         <li>Datos técnicos básicos de navegación necesarios para el funcionamiento y seguridad del sitio.</li>
       </ul>
