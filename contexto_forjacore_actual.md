@@ -1,6 +1,6 @@
 # Contexto Completo — ForjaCore Landing
 
-- **Fecha (Argentina):** 1/1/2027, 04:09:45
+- **Fecha (Argentina):** 1/1/2027, 04:11:39
 - **Archivos:** 7
 
 ## Archivos incluidos
@@ -1979,7 +1979,7 @@ document.addEventListener('DOMContentLoaded', function () {
     const focus = demoFocusSelect.value;
 
     lastSummaryText =
-      'Hola ForjaCore, quiero pedir una demo gratis.\nNombre/Empresa: ' +
+      'Hola ForjaCore, quiero hacer una consulta.\nNombre/Empresa: ' +
       name +
       '\nContacto: ' +
       contact +
@@ -1992,7 +1992,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
     demoWhatsappLink.href = 'https://wa.me/5493541706770?text=' + encodeURIComponent(lastSummaryText);
     demoSuccessText.textContent =
-      'Gracias, ' + name + '. Preparamos tu demo de ' + focus + ' y te contactaremos a ' + contact + '.';
+      'Gracias, ' + name + '. Recibimos tu consulta sobre ' + focus + ' y te contactaremos a ' + contact + '.';
     demoFormView.classList.add('hidden');
     demoSuccessView.classList.remove('hidden');
     demoForm.reset();
@@ -2042,8 +2042,8 @@ document.addEventListener('DOMContentLoaded', function () {
       a: 'WhatsApp Business, Instagram DM y Facebook Messenger, todo centralizado en un solo panel.'
     },
     demo: {
-      q: 'Quiero mi demo',
-      a: '¡Genial! Tocá el botón "Pedir demo gratis ahora" de abajo y te preparamos una prueba con tu negocio.'
+      q: 'Quiero consultar',
+      a: '¡Genial! Tocá el botón "Consultar ahora" de abajo y coordinamos para tu negocio.'
     }
   };
   let widgetTimer = null;
