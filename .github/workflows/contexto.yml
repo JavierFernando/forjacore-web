@@ -1,0 +1,83 @@
+name: Generar Contexto MD
+
+on:
+  push:
+    branches: [ main ]
+    paths-ignore:
+      - 'contexto_forjacore_actual.md'
+      - 'public/contexto_forjacore_actual.md'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  generar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Armar MD completo
+        run: |
+          node << 'EOF'
+          const fs = require('node:fs');
+          const path = require('node:path');
+
+          const IGNORED_DIRS = new Set(['node_modules', '.git', 'dist', 'build', '.next', '.cache', 'coverage', '.github']);
+          const ALLOWED_EXTS = new Set(['.html', '.css', '.scss', '.js', '.jsx', '.ts', '.tsx', '.mjs', '.cjs', '.json', '.md', '.yml', '.yaml', '.svg']);
+          const LANG = { '.html': 'html', '.css': 'css', '.scss': 'scss', '.js': 'js', '.jsx': 'jsx', '.ts': 'ts', '.tsx': 'tsx', '.mjs': 'js', '.cjs': 'js', '.json': 'json', '.md': 'markdown', '.yml': 'yaml', '.yaml': 'yaml', '.svg': 'xml' };
+
+          const root = process.cwd();
+          const files = [];
+
+          function walk(dir) {
+            for (const e of fs.readdirSync(dir, { withFileTypes: true }).sort((a, b) => a.name.localeCompare(b.name))) {
+              if (e.isDirectory()) {
+                if (!IGNORED_DIRS.has(e.name)) walk(path.join(dir, e.name));
+                continue;
+              }
+              const low = e.name.toLowerCase();
+              if (!e.isFile() || low === 'package-lock.json' || low === 'yarn.lock' || low === 'pnpm-lock.yaml' || low.startsWith('contexto_forjacore_') || (low.startsWith('.env') && low !== '.env.example')) continue;
+              const ext = path.extname(e.name).toLowerCase();
+              if (!ALLOWED_EXTS.has(ext)) continue;
+              const abs = path.join(dir, e.name);
+              if (fs.statSync(abs).size > 250_000) continue;
+              files.push({ rel: path.relative(root, abs).replace(/\\/g, '/'), ext, content: fs.readFileSync(abs, 'utf8') });
+            }
+          }
+          walk(root);
+
+          const fecha = new Date().toLocaleString('es-AR', { timeZone: 'America/Argentina/Cordoba' });
+          const out = [
+            '# Contexto Completo — ForjaCore Landing',
+            '',
+            `- **Fecha (Argentina):** ${fecha}`,
+            `- **Archivos:** ${files.length}`,
+            '',
+            '## Archivos incluidos',
+            '',
+            ...files.map((f) => `- \`${f.rel}\``),
+            '',
+            '## Código fuente',
+            '',
+          ];
+          for (const f of files) {
+            out.push(`### \`${f.rel}\``, '', '```' + (LANG[f.ext] || ''), f.content.replace(/\r\n/g, '\n').trimEnd(), '```', '');
+          }
+
+          const dest = fs.existsSync(path.join(root, 'public'))
+            ? path.join(root, 'public', 'contexto_forjacore_actual.md')
+            : path.join(root, 'contexto_forjacore_actual.md');
+          fs.writeFileSync(dest, out.join('\n'), 'utf8');
+          EOF
+
+      - name: Guardar MD en GitHub
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git diff --staged --quiet || git commit -m "Actualizar contexto MD"
+          git push
