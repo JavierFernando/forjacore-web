@@ -1,6 +1,6 @@
 # Contexto Completo — ForjaCore Landing
 
-- **Fecha (Argentina):** 1/1/2027, 04:12:24
+- **Fecha (Argentina):** 1/1/2027, 09:42:16
 - **Archivos:** 7
 
 ## Archivos incluidos
@@ -1452,9 +1452,10 @@ section + section::before {
         <a href="terminos.html" class="hover:text-cyan-300 transition-colors">Términos</a>
       </div>
 
-      <div class="text-center md:text-right text-xs text-slate-500 space-y-1">
+     <div class="text-center md:text-right text-xs text-slate-300 space-y-1">
         <p>© 2027 ForjaCore. Todos los derechos reservados.</p>
-        <p>Operado por Javier Fernando Schoulund • CUIT 20-23684631-9</p>
+        <p class="text-sm font-semibold text-white">Titular: Javier Fernando Schoulund</p>
+        <p class="text-slate-300">CUIT: 20-23684631-9 • Alvear 57, Dpto 2, Villa Carlos Paz, Córdoba</p>
       </div>
     </div>
   </footer>
